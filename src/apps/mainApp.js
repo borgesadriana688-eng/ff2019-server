@@ -14,5 +14,6 @@ module.exports = function createMainApp() {
   app.use('/assets', require('express').static(path.join(__dirname, '../../assets')));
   app.use('/', createProtocolRouter({ filter: (cmd) => !AUTH_COMMANDS.has(cmd) }));
   app.use('/api', require('../routes/index'));
+  app.use('/', require('../routes/downloads'));
   return finalizeApp(app, 'main');
 };

@@ -5,5 +5,6 @@ const { createBaseApp, finalizeApp } = require('./base');
 module.exports = function createLiveApp() {
   const app = createBaseApp();
   app.use('/live', require('../routes/version'));
+  app.use('/', require('../routes/downloads'));
   return finalizeApp(app, 'live');
 };
